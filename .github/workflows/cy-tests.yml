@@ -53,7 +53,9 @@ jobs:
       - run: docker service ls
 
       - name: Run Cypress Tests
-        run: npm run test:e2e:ab-runtime -- --browser chrome
+        # Electron comes with Cypress, so its version stays in step. The runner's
+        # Chrome 158 makes Cypress 13 stop with "* is not a valid URL".
+        run: npm run test:e2e:ab-runtime -- --browser electron
         working-directory: ./ab
 
       - uses: actions/upload-artifact@v4
